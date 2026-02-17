@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لولتي </title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+
+body{
+height:100vh;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* الصفحات */
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:1s;
+}
+
+/* الصفحة الأولى */
+#page1{
+background:linear-gradient(135deg,#ff4e50,#ff758c);
+}
+
+/* الصفحة الثانية */
+#page2{
+background:linear-gradient(135deg,#8b0000,#ff0000);
+transform:translateX(100%);
+}
+
+/* إظهار الصفحة */
+.show{
+transform:translateX(0)!important;
+}
+
+/* التصميم */
+.box{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:30px;
+box-shadow:0 0 40px rgba(0,0,0,0.4);
+width:85%;
+max-width:400px;
+}
+
+h1{
+font-size:30px;
+margin-bottom:15px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #fff;}
+to{text-shadow:0 0 25px #ffd6e0;}
+}
+
+button{
+background:white;
+color:#ff1e62;
+border:none;
+padding:12px 28px;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff1e62;
+color:white;
+transform:scale(1.1);
+}
+
+.timer{
+margin:15px 0;
+font-weight:bold;
+}
+
+/* قلوب */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page" id="page1">
+<div class="box">
+<h1>لولتي ❤️</h1>
+<div class="timer" id="timer"></div>
+<button onclick="startLove()">ماتجربي تدوسي كده 💕</button>
+</div>
+</div>
+
+<div class="page" id="page2">
+<div class="box">
+<h1>بحبك يا لولتي ❤️</h1>
+<p>
+من يوم 14/10/2024 وانتي احلي صدفه حصلتلي 💖<br><br>
+انتي حبيبتي وكل حاجه ليا ✨<br>
+وانتي احلي واحده في الدنيا❤️<br><br>
+وكل يوم بيعدي بحبك أكتر 💘
+</p>
+</div>
+</div>
+
+<audio id="music" loop preload="auto">
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startLove(){
+document.getElementById("page2").classList.add("show");
+let music=document.getElementById("music");
+music.play();
+}
+
+/* التايمر */
+const startDate=new Date("2024-10-14");
+const timer=document.getElementById("timer");
+
+function update(){
+let now=new Date();
+let diff=now-startDate;
+
+let days=Math.floor(diff/(1000*60*60*24));
+let hours=Math.floor((diff/(1000*60*60))%24);
+let minutes=Math.floor((diff/(1000*60))%60);
+let seconds=Math.floor((diff/1000)%60);
+
+timer.innerHTML=
+"عدّى علينا 💘<br>"+
+days+" يوم "+
+hours+" ساعة "+
+minutes+" دقيقة "+
+seconds+" ثانية ❤️";
+}
+setInterval(update,1000);
+update();
+
+/* قلوب طايرة */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
